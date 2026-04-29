@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 按鈕互動練習</title>
+    <style>
+        /* 建立圖片中那個白色的小方塊 */
+        .box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            font-family: serif;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 5px 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- 給文字一個 ID，方便 JavaScript 抓取 -->
+        <h1 id="myText">Hello</h1>
+
+        <!-- 在按鈕上直接寫入互動事件 -->
+        <button 
+            onmouseover="mouseOver()" 
+            onmouseout="mouseOut()" 
+            onclick="mouseClick()">
+            Button
+        </button>
+    </div>
+
+    <script>
+        // 1. 當滑鼠移到按鈕上：文字變粉紅色
+        function mouseOver() {
+            document.getElementById("myText").style.color = "magenta";
+        }
+
+        // 2. 當滑鼠離開按鈕：文字恢復黑色 (為了回到初始狀態)
+        function mouseOut() {
+            document.getElementById("myText").style.color = "black";
+        }
+
+        // 3. 當滑鼠點擊按鈕：文字內容改變
+        function mouseClick() {
+            document.getElementById("myText").innerHTML = "Mouse Click";
+            // 點擊後通常維持粉紅色，直到滑鼠移開
+            document.getElementById("myText").style.color = "magenta";
+        }
+    </script>
+
+</body>
+</html>
